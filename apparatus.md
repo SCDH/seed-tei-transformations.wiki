@@ -223,11 +223,19 @@ An example can be found in `xsl/project/alea/html/prose.xsl`.
 
 #### Generator
 
-- `seed:lemma-text-nodes` is for grouping apparatus entries by the text
-  repeated from the base text
-- `app:lemma-text-nodes-dspt` is a dispatcher for various element types.
-  The templates have to select nodes that go into the lemma. Typically
-  they apply the rules from `lemma-text-nodes` on them.
+The generator function gets an XPath that is applied to the
+context. The result is a sequence of elements, for which there will be
+an apparatus entry. To get the lemma, which the entry is related to,
+each one of these elements is passed to the dispatcher mode.
+
+- `app:lemma-text-nodes-dspt` is a dispatcher for various element
+  types.  The templates have to select nodes that go into the
+  lemma. Typically they apply the rules from `seed:lemma-text-nodes`
+  on them.
+- `seed:lemma-text-nodes` is for extracting the text nodes from the
+  base text which the apparatus entry is on. They are important for
+  determining the lemma, repeated in the apparatus entry, and for
+  grouping entries, that are on the same text passage.
 
 #### Output
 - `app:reading-dspt` is for the entries after the
@@ -251,7 +259,55 @@ An example can be found in `xsl/project/alea/html/prose.xsl`.
 The named templates with visibility `abstract` in
 `xsl/common/libapp.xsl` are the building blocks for output.
 
+### Example extension
 
+Say, we want to add support for `<supplied>`, to be more precise:
+`<supplied>`, if not contained in `<choice>`.
+
+To `xsl/common/libapp.xsl` we add to the dispatcher mode:
+
+```
+    <!-- supplied -->
+    <xsl:template mode="app:lemma-text-nodes-dspt" match="supplied[not(parent::choice)]">
+        <xsl:apply-templates mode="seed:lemma-text-nodes"/>
+    </xsl:template>
+```
+
+Since `<supplied>` quiete simply needs its text content to be repeated
+in the entry lemma, nothing special is required for
+`seed:lemma-text-nodese`.
+
+To the outputting package like `xsl/html/libapp2c.xsl` we also only have to add to the dispatcher mode:
+
+```
+            <xsl:template mode="app:reading-dspt" match="supplied">
+                <span class="reading supplied">
+                    <span class="static-text" data-i18n-key="supplied">&lre;supplied&pdf;</span>
+                </span>
+                <xsl:if test="position() ne last()">
+                    <span class="apparatus-sep" style="padding-left: 4px" data-i18n-key="rdgs-sep"
+                        >;</span>
+                </xsl:if>
+            </xsl:template>
+```
+
+We also need in hook in the mode for the main text. So in
+`xsl/html/libtext.xsl` we add a template that calls the named template
+`text:inline-marks` (and other hooks)
+
+```
+<xsl:template match="supplied[not(parent::choice)]">
+  <xsl:apply-templates mode="text:hook-ahead" select="."/>
+  <span class="supplied">
+    <xsl:call-template name="text:class-attribute"/>
+    <xsl:apply-templates mode="text:hook-before" select="."/>
+    <xsl:apply-templates select="@* | node()"/>
+	<xsl:apply-templates mode="text:hook-after" select="."/>
+  </span>
+  <xsl:apply-templates mode="text:hook-behind" select="."/>
+  <xsl:call-template name="text:inline-marks"/>
+</xsl:template>
+```
 
 ## Sigla
 
