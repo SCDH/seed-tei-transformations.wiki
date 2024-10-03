@@ -306,3 +306,14 @@ from an external witness catalogue:
     </xsl:override>
   </xsl:use-package>
 ```
+
+## Internationalization
+
+All separators and fixed texts from the critical apparatus like `]`
+after the lemma, `|` between entries, `om.` for missing text in a
+reading, etc., can be changed without touching the XSLT pachages. It
+is taken from the locales in `xsl/html/locales/*/translation.json`
+which are loaded by `libi18n.xsl` and can simply be replaced by
+project-specific needs.
+
+See [`libi18n.xsl`](i18n)!
