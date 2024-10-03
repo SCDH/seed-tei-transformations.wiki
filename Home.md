@@ -1,1 +1,4 @@
-Welcome to the seed-tei-transformations wiki!
+Welcome to the SEED TEI Transformations wiki!
+
+
+- [Using XSLT Packages](packages)
