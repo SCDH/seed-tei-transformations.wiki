@@ -50,7 +50,7 @@ The approach of the SEED TEI Transformations is different:
    inline location in the text, like needed for HTML popups or LaTeX
    footnotes; they also provide templates for hooking into the text a
    reference (link) to a apparatus entry printed elsewhere.
-   
+
 The advantages of the generator approach over the classical approach
 are obvious:
 
@@ -167,7 +167,7 @@ be consumed by the template for outputting the apparatus:
 
 This type of output is inlined in the main text.
 
-In HTML, offering popups with apparatus entries is this type. 
+In HTML, offering popups with apparatus entries is this type.
 
 The inlining is done by redefining a named template that `libtext.xsl`
 defines: `app:inline-alternatives`.
@@ -228,7 +228,7 @@ An example can be found in `xsl/project/alea/html/prose.xsl`.
 - `app:lemma-text-nodes-dspt` is a dispatcher for various element types.
   The templates have to select nodes that go into the lemma. Typically
   they apply the rules from `lemma-text-nodes` on them.
-  
+
 #### Output
 - `app:reading-dspt` is for the entries after the
   lemma (readings, etc.).  It serves as a dispatcher for different
@@ -250,3 +250,59 @@ An example can be found in `xsl/project/alea/html/prose.xsl`.
 
 The named templates with visibility `abstract` in
 `xsl/common/libapp.xsl` are the building blocks for output.
+
+
+
+## Sigla
+
+For modularity reasons, outputting the sigla is done by the named
+template `app:sigla`. It simply outputs the contents of `@wit`.
+
+You can override this this template. In the following example,
+`wit:sigla` from `xsl/latex/libwit.xsl` is used, which get's sigla
+from an external witness catalogue:
+
+```
+  <!-- optional: the URI of the projects central witness catalogue -->
+  <xsl:param name="wit-catalog" as="xs:anyURI?" select="()"/>
+
+  <xsl:variable name="witnesses" as="element()*">
+    <xsl:choose>
+      <xsl:when test="empty($wit-catalog)">
+        <xsl:sequence select="//sourceDesc//witness[@xml:id]"/>
+      </xsl:when>
+      <xsl:otherwise>
+        <!-- a sequence from external and local witnesses.
+          We only use the ones with a siglum. -->
+        <xsl:sequence select="
+          (//sourceDesc//witness[@xml:id],
+          doc(resolve-uri($wit-catalog, base-uri()))/descendant::witness[@xml:id])
+          [descendant::abbr[@type eq 'siglum']]"/>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:variable>
+
+  <xsl:use-package
+    name="https://scdh.zivgitlabpages.uni-muenster.de/tei-processing/transform/xsl/latex/libwit.xsl"
+    package-version="1.0.0">
+    <xsl:override>
+      <xsl:variable name="wit:witnesses" as="element()*" select="$witnesses"/>
+    </xsl:override>
+  </xsl:use-package>
+
+  <xsl:use-package
+    name="https://scdh.zivgitlabpages.uni-muenster.de/tei-processing/transform/xsl/latex/libapp2.xsl"
+    package-version="1.0.0">
+    <xsl:override>
+
+      <!-- use libwit in apparatus -->
+      <xsl:template name="app:sigla">
+        <xsl:param name="wit" as="node()"/>
+        <xsl:call-template name="wit:sigla">
+          <xsl:with-param name="wit" select="$wit"/>
+        </xsl:call-template>
+      </xsl:template>
+
+    </xsl:override>
+  </xsl:use-package>
+```
