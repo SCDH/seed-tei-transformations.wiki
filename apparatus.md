@@ -243,7 +243,9 @@ each one of these elements is passed to the dispatcher mode.
   types of entries.  All templates should leave it again to get the
   text of the reading etc.
 - `app:reading-text` is for printing the text of a reading etc.
-  Typically it is entred from a template in the mode apparatus-reading
+  Typically it is entred from a template in the mode
+  apparatus-reading, defined in `xsl/common/librend.xsl`, see
+  [librend](rendition).
 - `app:reading-text-pre`: hook
 - `app:reading-text-post`: hook
 - `app:reading-annotation` is for adding (automatically generated)
