@@ -296,13 +296,13 @@ We also need in hook in the mode for the main text. So in
 `text:inline-marks` (and other hooks)
 
 ```
-<xsl:template match="supplied[not(parent::choice)]">
+<xsl:template match="supplied[not(parent::choice)]" mode="text:text>
   <xsl:apply-templates mode="text:hook-ahead" select="."/>
   <span class="supplied">
     <xsl:call-template name="text:class-attribute"/>
     <xsl:apply-templates mode="text:hook-before" select="."/>
     <xsl:apply-templates select="@* | node()"/>
-	<xsl:apply-templates mode="text:hook-after" select="."/>
+    <xsl:apply-templates mode="text:hook-after" select="."/>
   </span>
   <xsl:apply-templates mode="text:hook-behind" select="."/>
   <xsl:call-template name="text:inline-marks"/>
