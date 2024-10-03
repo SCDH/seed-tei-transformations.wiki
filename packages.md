@@ -80,6 +80,33 @@ BTW: It's a good idea to have an oxygen project and to store this in **Project O
 The resulting entry in your XPR file looks like this:
 
 ```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+    <meta>
+        <filters directoryPatterns="" filePatterns="\QSEED TEI Transformations.xpr\E" positiveFilePatterns="" showHiddenFiles="false"/>
+        <options>
+            <serialized xml:space="preserve">
+                <serializableOrderedMap>
+                    <entry>
+                        <String>key.xslt.saxon8.option.pane</String>
+                        <Boolean>true</Boolean>
+                    </entry>
+                    <entry>
+                        <String>saxon.latest.config.file</String>
+                        <String>${pdu}/saxon.ee.xml</String>
+                    </entry>
+                    <entry>
+                        <String>saxon.latest.use.config.file</String>
+                        <Boolean>true</Boolean>
+                    </entry>
+                </serializableOrderedMap>
+            </serialized>
+        </options>
+    </meta>
+    <projectTree name="SEED%20TEI%20Transformations.xpr">
+        <folder path="."/>
+    </projectTree>
+</project>
 ```
 
 
