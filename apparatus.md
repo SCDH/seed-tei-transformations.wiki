@@ -219,4 +219,34 @@ An example can be found in `xsl/project/alea/html/prose.xsl`.
 
 ## Implementation Details and How to Extend
 
-### 
+### Modes
+
+#### Generator
+
+- `seed:lemma-text-nodes` is for grouping apparatus entries by the text
+  repeated from the base text
+- `app:lemma-text-nodes-dspt` is a dispatcher for various element types.
+  The templates have to select nodes that go into the lemma. Typically
+  they apply the rules from `lemma-text-nodes` on them.
+  
+#### Output
+- `app:reading-dspt` is for the entries after the
+  lemma (readings, etc.).  It serves as a dispatcher for different
+  types of entries.  All templates should leave it again to get the
+  text of the reading etc.
+- `app:reading-text` is for printing the text of a reading etc.
+  Typically it is entred from a template in the mode apparatus-reading
+- `app:reading-text-pre`: hook
+- `app:reading-text-post`: hook
+- `app:reading-annotation` is for adding (automatically generated)
+  notes to an apparatus entry, e.g. when <unclear> or <gap> is nested
+  in an apparatus entry, we may want to add information from the
+  @reason attribute to the entry.
+
+- `app:reading`: unused?
+
+
+### Named Templates
+
+The named templates with visibility `abstract` in
+`xsl/common/libapp.xsl` are the building blocks for output.
