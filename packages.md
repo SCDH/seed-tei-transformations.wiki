@@ -22,7 +22,7 @@ pointing to its location. Note, that in
     package-version="1.0.0"/>
 ```
 the URI
-`name="https://scdh.zivgitlabpages.uni-muenster.de/tei-processing/transform/xsl/common/libi18n.xsl`
+`https://scdh.zivgitlabpages.uni-muenster.de/tei-processing/transform/xsl/common/libi18n.xsl`
 is not the location, where the package can be loaded from. It is a package **name**!
 
 In order for a stylesheet to compile, you have to provide the package
