@@ -19,7 +19,7 @@ hooking modes `text:hook-*`.
 
 This main mode is defined in `xsl/common/librend.xsl`. There are
 different implementations of this package for different output formats
-and that may implement TEI's `@rend` and `@rendition` attributes or
+which may support TEI's `@rend` and `@rendition` attributes or
 not. See [`librend.xsl`](rendition)!
 
 ### Hooks
