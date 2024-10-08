@@ -90,6 +90,11 @@ varietatis lectionis of the text, and 2. the editiorial notes. We use
 the same functions, modes and templates for both of them. Only the
 XPath expressions passed to the generator function are different.
 
+In an other use case with apparatus entries in HTML popups, we use all
+the components for generating an apparatus, but override the template
+generating the `lemma]` output to not print the lemma at all.––It's
+still an apparatus :-) Thus, take the technical definition as rule of
+thumb or a specific––albeit potential––difference to plain footnotes.
 
 ## Usage
 
