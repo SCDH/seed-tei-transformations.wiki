@@ -3,13 +3,13 @@
 These XSLT packages are there for the critical apparatus:
 
 - `xsl/common/libentry.xsl`: functions for generating data structures that represent an apparatus entry
-- `xsl/common/libapp2.xsl`: base package that provide templates, modes
-  and functions for printing on or multiple critical apparatus. In
-  parts these components are abstract.
-- `xsl/html/libapp2[a-c].xsl`: generate one or multiple critical
+- `xsl/common/libapp2.xsl`: base package that provides templates,
+  modes and functions for printing one or multiple critical
+  apparatus. In parts these components are abstract.
+- `xsl/html/libapp2[c].xsl`: generate one or multiple critical
   apparatus for HTML output, deriving and overriding
   `xsl/common/libapp2.xsl`
-- `xsl/latex/libapp2[a-c].xsl`: generate one or multiple critical
+- `xsl/latex/libapp2[c].xsl`: generate one or multiple critical
   apparatus for LaTeX output, deriving and overriding
   `xsl/common/libapp2.xsl`
 
@@ -20,31 +20,34 @@ functions for different output formats.
 
 It may be obvious, to merge templates for generating the critical
 apparatus into the mode, which produces the representation of the text
-(aka `text` mode) when it traverses the document tree. E.g., when the
-XSL processor running this `text` mode visits an `app` element, then
-generate some HTML for representing the lemma and readings that make
-up the apparatus entry, for example some popup code. If we instead
-what an apparatus after the main text, we would traverse the text a
-second time with an `apparatus` mode for generating the apparatus, a
-third time for generating the editorial notes, etc. Let's call all
-this the classical approach.
+(aka `text` mode). E.g., when the XSLT processor traverses the
+document in this `text` mode and it visits an `app` element, then some
+HTML for representing the lemma and readings that make up the
+apparatus entry must be put out, for example some popup code. If we
+instead want an apparatus after the main text, we would traverse the
+text a second time with an `apparatus` mode for generating the
+apparatus, a third time for generating the editorial notes, etc. Let's
+call all this the classical approach. E.g., the [TEI CAT (TEI Critical
+Apparatus Toolbox)](http://teicat.huma-num.fr/index.php) follows this
+approach (cf. its
+[stylesheet](http://teicat.huma-num.fr/content/tei2latex_final.xslt)).
 
 The approach of the SEED TEI Transformations is different:
 
 1. It first runs a function, that *generates a data structure*, from
    which a critical apparatus can be build. This *generator function*
-   this is at the heart of the *generator approach*. It is fed with
-   context (the document or a part of it) and an arbitrary XPath
-   expression, that determines which elements are to be represented in
-   a critical apparatus. If multiple critical apparatus are required,
-   the function can be called with different XPath expressions, so
-   that each generated apparatus data structure covers a certain
-   domain or regard of text criticism.
+   is at the heart of the *generator approach*. It is fed with context
+   (the document or a part of it) and an arbitrary XPath expression,
+   that determines which elements are to be represented in a critical
+   apparatus. If multiple critical apparatus are required, the
+   function can be called with different XPath expressions, so that
+   each generated apparatus data structure covers a certain domain or
+   regard of text criticism.
 2. Such a data structure can then be consumed by a package for
    outputting the critical apparatus in HTML, LaTeX or some other
    format. Format-specific packages that derive from
    `xsl/common/libapp2.xsl` have templates for outputting the whole
-   apparatus as a single block, like needed for apparatus at the end
+   apparatus as a single block like needed for an apparatus at the end
    of the text referencing the text back by line number or back links;
    they also provide templates for hooking in a single entry at some
    inline location in the text, like needed for HTML popups or LaTeX
@@ -54,7 +57,7 @@ The approach of the SEED TEI Transformations is different:
 The advantages of the generator approach over the classical approach
 are obvious:
 
-- We can use the same XSL code for generating different critical
+- We can use the same XSLT code for generating different critical
   apparatus from the same document by feeding different XPath
   expressions to the generator function.
 - We can share a common code base for completely different
@@ -66,6 +69,9 @@ are obvious:
   in projects that do not want them by means of the XPath expression
   fed to the generator function.
 
+So the benefits are in the domains of (i) *code sharing*, aka the *DRY
+principle*, (ii) *separation of concerns*, and (iii)
+*configuration-driven development*.
 
 
 ## Technical Definition of Apparatus
@@ -82,7 +88,7 @@ Edition of the works of Ibn Nubatah al-Misri, we have – technically
 seen – two apparatus. 1. the proper critical apparatus presenting the
 varietatis lectionis of the text, and 2. the editiorial notes. We use
 the same functions, modes and templates for both of them. Only the
-XPath expression passed to the generator function are different.
+XPath expressions passed to the generator function are different.
 
 
 ## Usage
@@ -137,9 +143,10 @@ We distinguish three general classes of represenations:
 
 The inline and linked representations require some hooks in the mode
 producing the main text. `libtext.xsl` provides these hooks and calls
-the named template `text:inline-marks` in them. You can redefine it
-using one of `libapp.xsl` named templates which extract the right
-apparatus entry from the data structure by evaluating the context.
+the named template `text:inline-marks` or `text:inline-alternatives`
+in them. You can redefine it using one of `libapp.xsl` named templates
+which extract the right apparatus entry from the data structure by
+evaluating the context.
 
 #### Block
 ##### Line-based apparatus
