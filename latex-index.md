@@ -99,16 +99,16 @@ For using these components, only a few lines of XSLT are required:
   <!-- librend will probably be used indirectly via libtext -->
   
   <xsl:template match="TEI">
- <xsl:call-template name="my-latex-header"/>
- ...
- <xsl:call-template name="rend:latex-header-index"/>
- <xsl:call-template name="index:translation-package-filecontents"/>
- ...
- \begin{document}
- ....
- \end{document}
+	<xsl:call-template name="my-latex-header"/>
+	...
+	<xsl:call-template name="rend:latex-header-index"/>
+	<xsl:call-template name="index:translation-package-filecontents"/>
+	...
+	\begin{document}
+	....
+	\end{document}
   
- <xsl:call-template name="rend:print-indices"/>
+	<xsl:call-template name="rend:print-indices"/>
   
   </xsl:template>
 ```
@@ -137,14 +137,14 @@ When you use `@key`, then you will have to override the
     package-version="1.0.0">
     <xsl:accept component="template" names="index:translation-package-filecontents"
       visibility="final"/>
- <xsl:override>
-  <xsl:function  name="index:from-key-attribute" as="map(xs:string, node()*)" visibility="public">
-   <xsl:param name="key" as="xs:string"/>
-   <xsl:param name="index" as="xs:string"/>
-   <xsl:param name="context" as="attribute()"/>
-   <!-- your implementation -->
-  </xsl:function>
- </xsl:override>
+	<xsl:override>
+		<xsl:function  name="index:from-key-attribute" as="map(xs:string, node()*)" visibility="public">
+			<xsl:param name="key" as="xs:string"/>
+			<xsl:param name="index" as="xs:string"/>
+			<xsl:param name="context" as="attribute()"/>
+			<!-- your implementation -->
+		</xsl:function>
+	</xsl:override>
   </xsl:use-package>
 ```
 
