@@ -6,3 +6,7 @@ Welcome to the SEED TEI Transformations wiki!
 - [Critical Apparatus](apparatus)
 
 - [Rendition](rendition): support for TEI's `@rend` and `@rendition`
+
+## LaTeX
+
+- [Indexes](latex-index)
