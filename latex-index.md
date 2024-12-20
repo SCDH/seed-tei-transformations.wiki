@@ -113,6 +113,10 @@ For using these components, only a few lines of XSLT are required:
 This is essentially only 3 lines related to index: the 3
 `xsl:call-template` directives.
 
+Have a look into
+[`xsl/projects/alea/latex/prose.xsl`](../xsl/projects/alea/latex/prose.xsl)
+for an usage example.
+
 ## @ref vs. @key
 
 When you use `@ref` to reference an entity (be it from your local
