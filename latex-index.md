@@ -43,9 +43,10 @@ type encoded by several means:
   of arbitrary index kinds, i.e. anything you use a `rs/@type` will go
   to an index.
 
-The mode from `xsl/latex/librend.xsl` which is responsible for
-generating LaTeX `\index` calls, has public visiblity and can thus be
-adapted by a downstream package for special needs.
+The modes `text:text`, `app:reading-text`, and `note:editorial` from
+`xsl/latex/librend.xsl` which is responsible for generating LaTeX
+`\index[...]{...}` calls, has public visiblity and can thus be adapted by a
+downstream package for special needs.
 
 The named template `rend:latex-header-index` from
 `xsl/latex/librend.xsl` will call `\makeindex` for all kinds of
