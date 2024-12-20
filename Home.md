@@ -10,3 +10,4 @@ Welcome to the SEED TEI Transformations wiki!
 ## LaTeX
 
 - [Indexes](latex-index)
+- [An index of citations from Quran](alea-latex-quran) (ALEA project)
