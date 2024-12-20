@@ -51,7 +51,7 @@ indexes.
 ## Flexible Printout
 
 There is a template named `rend:print-indices` in
-``xsl/latex/librend.xsl`, which will print out every index, even all
+`xsl/latex/librend.xsl`, which will print out every index, even all
 the `ANY` ones.
 
 If you want less, just write a particular call to `printindex` into your tex file:
