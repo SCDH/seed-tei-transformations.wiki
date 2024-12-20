@@ -5,7 +5,7 @@ The packages provide components for generating LaTeX indices of named entities.
 There are two packages related to indexing:
 
 - `xsl/latex/librend.xsl`: This inserts
-  `index[INDEX]{\GetTranslation{ENTITY}}` into the main text,
+  `\index[INDEX]{\GetTranslation{ENTITY}}` into the main text,
   apparatus entries and footnotes. The `ENTITY` will only be the key
   or reference to the entity, which is used as a translation key.
 - `xsl/latex/libindex.xsl`: This is used to generate translations of
@@ -13,7 +13,8 @@ There are two packages related to indexing:
   
 Using only keys in the `\index` macros, has severals benefits:
 
-- Its very readable.
+- Linguistic variation is eliminated.
+- It's very readable and nice!
 - The sort order in the index can easily be determined by an XSLT
   function.
 - The index gets translatable.
@@ -22,7 +23,9 @@ Using only keys in the `\index` macros, has severals benefits:
 indexing package.
 
 The nice `\GetTranslation` macro comes from the
-[translations](https://ctan.org/pkg/translations) package.
+[translations](https://ctan.org/pkg/translations) package. It is not
+expanded until `\printindex` is called. The `.idx` and `.ind` files
+only contain keys.
 
 ## Prepared for All Kinds of Indixes
 
@@ -96,16 +99,16 @@ For using these components, only a few lines of XSLT are required:
   <!-- librend will probably be used indirectly via libtext -->
   
   <xsl:template match="TEI">
-	<xsl:call-template name="my-latex-header"/>
-	...
-	<xsl:call-template name="rend:latex-header-index"/>
-	<xsl:call-template name="index:translation-package-filecontents"/>
-	...
-	\begin{document}
-	....
-	\end{document}
+ <xsl:call-template name="my-latex-header"/>
+ ...
+ <xsl:call-template name="rend:latex-header-index"/>
+ <xsl:call-template name="index:translation-package-filecontents"/>
+ ...
+ \begin{document}
+ ....
+ \end{document}
   
-	<xsl:call-template name="rend:print-indices"/>
+ <xsl:call-template name="rend:print-indices"/>
   
   </xsl:template>
 ```
@@ -134,14 +137,14 @@ When you use `@key`, then you will have to override the
     package-version="1.0.0">
     <xsl:accept component="template" names="index:translation-package-filecontents"
       visibility="final"/>
-	<xsl:override>
-		<xsl:function  name="index:from-key-attribute" as="map(xs:string, node()*)" visibility="public">
-			<xsl:param name="key" as="xs:string"/>
-			<xsl:param name="index" as="xs:string"/>
-			<xsl:param name="context" as="attribute()"/>
-			<!-- your implementation -->
-		</xsl:function>
-	</xsl:override>
+ <xsl:override>
+  <xsl:function  name="index:from-key-attribute" as="map(xs:string, node()*)" visibility="public">
+   <xsl:param name="key" as="xs:string"/>
+   <xsl:param name="index" as="xs:string"/>
+   <xsl:param name="context" as="attribute()"/>
+   <!-- your implementation -->
+  </xsl:function>
+ </xsl:override>
   </xsl:use-package>
 ```
 
