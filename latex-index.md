@@ -22,7 +22,7 @@ Using only keys in the `\index` macros, has severals benefits:
 indexing package.
 
 The nice `\GetTranslation` macro comes from the
-[translations]{https://ctan.org/pkg/translations} package.
+[translations](https://ctan.org/pkg/translations) package.
 
 ## Prepared for All Kinds of Indixes
 
@@ -114,7 +114,7 @@ This is essentially only 3 lines related to index: the 3
 `xsl:call-template` directives.
 
 Have a look into
-[`xsl/projects/alea/latex/prose.xsl`](../xsl/projects/alea/latex/prose.xsl)
+[`xsl/projects/alea/latex/prose.xsl`](../tree/master/xsl/projects/alea/latex/prose.xsl)
 for an usage example.
 
 ## @ref vs. @key
