@@ -6,6 +6,8 @@ Welcome to the SEED TEI Transformations wiki!
 
 - [Critical Apparatus](apparatus)
 
+- [Text](text)
+
 - [Rendition](rendition): support for TEI's `@rend` and `@rendition`
 
 # Themes by Output
@@ -13,5 +15,5 @@ Welcome to the SEED TEI Transformations wiki!
 ## LaTeX
 
 - [Indexes](latex-index)
-- [Arabic](latex-arabic) (and other right-to-left scripts)
 - [An index of citations from Quran](alea-latex-quran) (ALEA project)
+- [Arabic](latex-arabic) (and other right-to-left scripts)
