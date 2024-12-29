@@ -13,4 +13,5 @@ Welcome to the SEED TEI Transformations wiki!
 ## LaTeX
 
 - [Indexes](latex-index)
+- [Arabic](arabic) (and other right-to-left scripts)
 - [An index of citations from Quran](alea-latex-quran) (ALEA project)
