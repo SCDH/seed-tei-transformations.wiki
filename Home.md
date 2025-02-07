@@ -4,6 +4,8 @@ Welcome to the SEED TEI Transformations wiki!
 
 - [Using XSLT Packages](packages)
 
+- [Usage in downstream XSLT projects and digital editions](dependency)
+
 - [Critical Apparatus](apparatus)
 
 - [Text](text)
